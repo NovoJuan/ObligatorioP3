@@ -1,0 +1,50 @@
+﻿@model List<ClienteHttpObligatorio.Models.Pago>
+@{
+    ViewData["Title"] = "Mis Pagos";
+}
+
+<h1>Mis Pagos</h1>
+
+@if (Model.Any())
+{
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Tipo</th>
+                <th>Monto</th>
+                <th>Método</th>
+                <th>Descripción</th>
+                <th>Fecha</th>
+                <th>Tipo Gasto</th>
+                <th>Saldo Pendiente</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var pago in Model)
+            {
+                <tr>
+                    <td>@pago.Id</td>
+                    <td>@pago.TipoPago</td>
+                    <td>@pago.Monto.ToString("C")</td>
+                    <td>@pago.MetodoPago</td>
+                    <td>@pago.Descripcion</td>
+                    <td>@pago.FechaCreacion.ToString("dd/MM/yyyy")</td>
+                    <td>@pago.TipoGasto</td>
+                    <td>@pago.SaldoPendiente.ToString("C")</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+else
+{
+    <div class="alert alert-info">
+        No tienes pagos registrados.
+    </div>
+}
+
+<div>
+    <a href="@Url.Action("Create", "Pagos")" class="btn btn-success">Nuevo Pago</a>
+    <a href="@Url.Action("Index", "Home")" class="btn btn-secondary">Volver al Inicio</a>
+</div>

@@ -1,0 +1,45 @@
+﻿@{
+    ViewData["Title"] = "Inicio";
+}
+
+<h2>Sistema de Gestión de Pagos</h2>
+
+@if (!string.IsNullOrEmpty(Context.Session.GetString("LogueadoEmail")))
+{
+    <div class="alert alert-success">
+        Bienvenido, @Context.Session.GetString("LogueadoNombre")!
+        <br>Rol: @Context.Session.GetString("LogueadoRol")
+    </div>
+
+    <div class="mt-4">
+        <h4>Opciones:</h4>
+        <div class="list-group">
+            @if (Context.Session.GetString("LogueadoRol") == "Administrador")
+            {
+                <a href="@Url.Action("Index", "TipoGasto")" class="list-group-item list-group-item-action">Tipos de Gasto</a>
+            }
+
+            @if (Context.Session.GetString("LogueadoRol") == "Gerente" || Context.Session.GetString("LogueadoRol") == "Administrador")
+            {
+                <a href="@Url.Action("Create", "Usuario")" class="list-group-item list-group-item-action">Alta Usuarios</a>
+            }
+
+            @if (Context.Session.GetString("LogueadoRol") == "Gerente")
+            {
+                <a href="@Url.Action("Index", "ListadoPago")" class="list-group-item list-group-item-action">Listado Pagos</a>
+                <a href="@Url.Action("Index", "UsuarioMonto")" class="list-group-item list-group-item-action">Reporte Montos</a>
+            }
+
+            @if (Context.Session.GetString("LogueadoRol") == "Empleado" || Context.Session.GetString("LogueadoRol") == "Gerente" || Context.Session.GetString("LogueadoRol") == "Administrador")
+            {
+                <a href="@Url.Action("Create", "Pago")" class="list-group-item list-group-item-action">Registrar Pago</a>
+            }
+        </div>
+    </div>
+}
+else
+{
+    <div class="alert alert-info">
+        Por favor, <a href="@Url.Action("Login", "Auth")">inicia sesión</a> para acceder al sistema.
+    </div>
+}

@@ -1,0 +1,23 @@
+﻿@model ObligatorioP3.Aplicacion.DTOs.DTOsTipoGasto.DTOAltaTipoGasto
+
+<h2>Nuevo Tipo de Gasto</h2>
+
+@if (ViewBag.msg != null)
+{
+    <div class="alert alert-info">@ViewBag.msg</div>
+}
+
+<form asp-action="Create" method="post">
+    <div class="form-group mb-3">
+        <label>Nombre</label>
+        <input asp-for="Nombre" class="form-control" required>
+    </div>
+
+    <div class="form-group mb-3">
+        <label>Descripción</label>
+        <textarea asp-for="Descripcion" class="form-control" rows="3"></textarea>
+    </div>
+
+    <button type="submit" class="btn btn-success">Crear</button>
+    <a href="@Url.Action("Index", "TipoGasto")" class="btn btn-secondary">Cancelar</a>
+</form>

@@ -1,0 +1,58 @@
+﻿@model List<ClienteHttpObligatorio.Models.Equipo>
+@{
+    ViewData["Title"] = "Equipos con Pagos Altos";
+}
+
+<h1>Equipos con Pagos Altos</h1>
+
+<form method="post" class="mb-4">
+    <div class="row">
+        <div class="col-md-4">
+            <div class="form-group">
+                <label for="monto" class="control-label">Monto Mínimo</label>
+                <input type="number" name="monto" class="form-control" step="0.01" min="0" required />
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="form-group">
+                <label>&nbsp;</label>
+                <input type="submit" value="Buscar" class="btn btn-primary form-control" />
+            </div>
+        </div>
+    </div>
+</form>
+
+@if (Model != null && Model.Any())
+{
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nombre del Equipo</th>
+                <th>Monto Mayor Pago</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var equipo in Model)
+            {
+                <tr>
+                    <td>@equipo.Id</td>
+                    <td>@equipo.Nombre</td>
+                    <td>@equipo.MontoMayorPago.ToString("C")</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+else if (Model != null)
+{
+    <div class="alert alert-info">
+        No se encontraron equipos con pagos superiores al monto especificado.
+    </div>
+}
+
+<p class="text-danger">@ViewBag.msg</p>
+
+<div>
+    <a href="@Url.Action("Index", "Home")" class="btn btn-secondary">Volver al Inicio</a>
+</div>

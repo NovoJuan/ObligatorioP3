@@ -1,0 +1,29 @@
+﻿@model ObligatorioP3.Aplicacion.DTOs.DTOsTipoGasto.DTOAltaTipoGasto
+
+@{
+    ViewData["Title"] = "Editar Tipo de Gasto";
+}
+
+<h2>Editar Tipo de Gasto</h2>
+
+@if (ViewBag.msg != null)
+{
+    <div class="alert alert-danger">@ViewBag.msg</div>
+}
+
+<form asp-action="Edit" method="post">
+    <input type="hidden" name="id" value="@ViewContext.RouteData.Values["id"]" />
+
+    <div class="form-group mb-3">
+        <label>Nombre</label>
+        <input asp-for="Nombre" class="form-control" required>
+    </div>
+
+    <div class="form-group mb-3">
+        <label>Descripción</label>
+        <textarea asp-for="Descripcion" class="form-control" rows="3"></textarea>
+    </div>
+
+    <button type="submit" class="btn btn-warning">Actualizar</button>
+    <a href="@Url.Action("Index", "TipoGasto")" class="btn btn-secondary">Cancelar</a>
+</form>

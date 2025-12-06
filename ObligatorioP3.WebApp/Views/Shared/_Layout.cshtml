@@ -1,0 +1,33 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Sistema Pagos</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-sm navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="@Url.Action("Index", "Home")">Sistema Pagos</a>
+
+            @if (!string.IsNullOrEmpty(Context.Session.GetString("LogueadoEmail")))
+            {
+                <div class="navbar-nav ms-auto">
+                    <span class="navbar-text me-3">
+                        @Context.Session.GetString("LogueadoNombre") (@Context.Session.GetString("LogueadoRol"))
+                    </span>
+                    <a class="nav-link" href="@Url.Action("Logout", "Auth")">Cerrar Sesión</a>
+                </div>
+            }
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        @RenderBody()
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

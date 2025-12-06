@@ -1,0 +1,60 @@
+﻿@model IEnumerable<ObligatorioP3.Aplicacion.DTOs.DTOsPago.DTOListadoPago>
+
+<h2>Listado Mensual de Pagos</h2>
+
+<form asp-action="Index" method="post" class="row mb-4">
+    <div class="col-md-3">
+        <label>Mes</label>
+        <select name="mes" class="form-control">
+            @for (int i = 1; i <= 12; i++)
+            {
+                <option value="@i" selected="@(ViewBag.Mes == i)">@i</option>
+            }
+        </select>
+    </div>
+    <div class="col-md-3">
+        <label>Año</label>
+        <input type="number" name="anio" class="form-control" value="@(ViewBag.Anio ?? DateTime.Now.Year)">
+    </div>
+    <div class="col-md-3 d-flex align-items-end">
+        <button type="submit" class="btn btn-primary">Buscar</button>
+    </div>
+</form>
+
+@if (ViewBag.Error != null)
+{
+    <div class="alert alert-danger">@ViewBag.Error</div>
+}
+
+@if (Model != null && Model.Any())
+{
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Usuario</th>
+                <th>Descripción</th>
+                <th>Monto</th>
+                <th>Saldo Pendiente</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var pago in Model)
+            {
+                <tr>
+                    <td>@pago.Id</td>
+                    <td>@pago.UsuarioNombre</td>
+                    <td>@pago.Descripcion</td>
+                    <td>$@pago.Monto</td>
+                    <td>$@pago.SaldoPendiente</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+else if (ViewBag.Mes != null)
+{
+    <div class="alert alert-warning">No hay pagos para el mes seleccionado.</div>
+}
+
+<a href="@Url.Action("Index", "Home")" class="btn btn-secondary">Volver</a>

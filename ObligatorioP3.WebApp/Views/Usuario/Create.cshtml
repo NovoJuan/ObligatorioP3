@@ -1,0 +1,46 @@
+﻿@model ObligatorioP3.Web.Models.AltaUsuarioViewModel
+
+<h2>Alta de Usuario</h2>
+
+@if (ViewBag.msg != null)
+{
+    <div class="alert alert-info">@ViewBag.msg</div>
+}
+
+<form asp-action="Create" method="post">
+    <div class="form-group mb-3">
+        <label>Nombre</label>
+        <input asp-for="Usuario.Nombre" class="form-control" required>
+    </div>
+
+    <div class="form-group mb-3">
+        <label>Apellido</label>
+        <input asp-for="Usuario.Apellido" class="form-control" required>
+    </div>
+
+    <div class="form-group mb-3">
+        <label>Contraseña</label>
+        <input asp-for="Usuario.Password" type="password" class="form-control" required>
+    </div>
+
+    <div class="form-group mb-3">
+        <label>Rol</label>
+        <select asp-for="Usuario.NombreRol" asp-items="Model.Roles" class="form-control" required>
+            <option value="">Seleccionar...</option>
+        </select>
+    </div>
+
+    <div class="form-group mb-3">
+        <label>Equipo</label>
+        <select asp-for="Usuario.EquipoId" class="form-control" required>
+            <option value="">Seleccionar...</option>
+            @foreach (var equipo in Model.Equipos)
+            {
+                <option value="@equipo.Id">@equipo.Nombre</option>
+            }
+        </select>
+    </div>
+
+    <button type="submit" class="btn btn-success">Crear Usuario</button>
+    <a href="@Url.Action("Index", "Home")" class="btn btn-secondary">Cancelar</a>
+</form>

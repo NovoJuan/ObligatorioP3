@@ -1,0 +1,54 @@
+﻿@model IEnumerable<ObligatorioP3.Aplicacion.DTOs.DTOsTipoGasto.DTOTipoGasto>
+
+<h2>Tipos de Gasto</h2>
+
+<!-- SECCIÓN MENSAJES -->
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success">@TempData["Success"]</div>
+}
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">@TempData["Error"]</div>
+}
+
+@if (ViewBag.msg != null)
+{
+    <div class="alert alert-info">@ViewBag.msg</div>
+}
+
+<p>
+    <a href="@Url.Action("Create", "TipoGasto")" class="btn btn-success">Nuevo Tipo</a>
+</p>
+
+@if (Model != null && Model.Any())
+{
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Nombre</th>
+                <th>Descripción</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var tipo in Model)
+            {
+                <tr>
+                    <td>@tipo.Nombre</td>
+                    <td>@tipo.Descripcion</td>
+                    <td>
+                        <a href="@Url.Action("Edit", "TipoGasto", new { id = tipo.Id })" class="btn btn-warning btn-sm">Editar</a>
+                        <a href="@Url.Action("Delete", "TipoGasto", new { id = tipo.Id })" class="btn btn-danger btn-sm">Eliminar</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+else
+{
+    <div class="alert alert-warning">No hay tipos de gasto registrados.</div>
+}
+
+<a href="@Url.Action("Index", "Home")" class="btn btn-secondary">Volver</a>

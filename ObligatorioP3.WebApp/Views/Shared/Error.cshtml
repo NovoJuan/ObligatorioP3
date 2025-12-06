@@ -1,0 +1,11 @@
+﻿@model ErrorViewModel
+
+<h1 class="text-danger">Error.</h1>
+<h2 class="text-danger">Ha ocurrido un error.</h2>
+
+@if (Model.ShowRequestId)
+{
+    <p><strong>Request ID:</strong> @Model.RequestId</p>
+}
+
+<a href="@Url.Action("Index", "Home")" class="btn btn-primary">Volver al Inicio</a>

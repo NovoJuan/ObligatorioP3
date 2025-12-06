@@ -1,0 +1,82 @@
+﻿@{
+    ViewData["Title"] = "Inicio";
+    var rol = ViewBag.Rol as string;
+    var nombre = ViewBag.NombreCompleto as string;
+    var equipo = ViewBag.Equipo as string;
+}
+
+<div class="container mt-5">
+    <h1>Bienvenido, @nombre!</h1>
+    <p>Rol: <strong>@rol</strong> | Equipo: <strong>@equipo</strong></p>
+
+    <div class="row mt-4">
+        <!-- RF2: Pagos del usuario (Empleados y Gerentes) -->
+        @if (rol == "Empleado" || rol == "Gerente")
+        {
+            <div class="col-md-4 mb-3">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">Mis Pagos</h5>
+                        <p class="card-text">Ver todos mis pagos realizados</p>
+                        <a href="@Url.Action("MisPagos", "Pagos")" class="btn btn-primary">Acceder</a>
+                    </div>
+                </div>
+            </div>
+        }
+
+        <!-- RF3: Resetear contraseñas (Administradores) -->
+        @if (rol == "Administrador")
+        {
+            <div class="col-md-4 mb-3">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">Resetear Contraseñas</h5>
+                        <p class="card-text">Restablecer contraseñas de usuarios</p>
+                        <a href="@Url.Action("ResetPassword", "Admin")" class="btn btn-warning">Acceder</a>
+                    </div>
+                </div>
+            </div>
+        }
+
+        <!-- RF4: Equipos con pagos únicos (Gerentes) -->
+        @if (rol == "Gerente")
+        {
+            <div class="col-md-4 mb-3">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">Equipos con Pagos Altos</h5>
+                        <p class="card-text">Buscar equipos con pagos únicos mayores a un monto</p>
+                        <a href="@Url.Action("EquiposPagosAltos", "Pagos")" class="btn btn-info">Acceder</a>
+                    </div>
+                </div>
+            </div>
+        }
+
+        <!-- RF5: Alta de pago (Todos los roles) -->
+        <div class="col-md-4 mb-3">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">Nuevo Pago</h5>
+                    <p class="card-text">Registrar un nuevo pago</p>
+                    <a href="@Url.Action("AltaPago", "Pagos")" class="btn btn-success">Crear Pago</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- RF7 -->
+    @if (rol == "Administrador")
+    {
+        <div class="col-md-4 mb-3">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title"> Auditoría</h5>
+                    <p class="card-text">Ver historial de operaciones por tipo de gasto</p>
+                    <a href="@Url.Action("Auditoria", "Admin")" class="btn btn-secondary">Acceder</a>
+                </div>
+            </div>
+        </div>
+    }
+    <div class="mt-4">
+        <a href="@Url.Action("Logout", "Auth")" class="btn btn-outline-danger">Cerrar Sesión</a>
+    </div>
+</div>

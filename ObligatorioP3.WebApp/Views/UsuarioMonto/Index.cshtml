@@ -1,0 +1,47 @@
+﻿@model IEnumerable<dynamic>
+
+<h2>Usuarios que Superan Monto</h2>
+
+<form asp-action="Index" method="post" class="row mb-4">
+    <div class="col-md-6">
+        <label>Monto Mínimo</label>
+        <input type="number" name="monto" class="form-control" value="@ViewBag.Monto" step="0.01">
+    </div>
+    <div class="col-md-6 d-flex align-items-end">
+        <button type="submit" class="btn btn-primary">Buscar</button>
+    </div>
+</form>
+
+@if (ViewBag.Error != null)
+{
+    <div class="alert alert-danger">@ViewBag.Error</div>
+}
+
+@if (Model != null && Model.Any())
+{
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Usuario</th>
+                <th>Rol</th>
+                <th>Total Pagado</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var usuario in Model)
+            {
+                <tr>
+                    <td>@usuario.NombreCompleto</td>
+                    <td>@usuario.Rol</td>
+                    <td>$@usuario.TotalPagado</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+else if (ViewBag.Monto != null)
+{
+    <div class="alert alert-warning">No hay usuarios que superen el monto.</div>
+}
+
+<a href="@Url.Action("Index", "Home")" class="btn btn-secondary">Volver</a>
